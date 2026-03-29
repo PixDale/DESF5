@@ -19,25 +19,25 @@ A API possui três domínios (Cliente, Produto, Pedido), porém os diagramas de 
 
 ### Nível 1 - Contexto do Sistema
 
-![Nível 1 - Contexto](images/nivel1-contexto.png)
+![Nível 1 - Contexto](docs/images/nivel1-contexto.png)
 
 O Usuário (via Insomnia/Postman) envia requisições HTTP/JSON para a DESF5 REST API na porta 8080. A API é o único sistema - não há integrações externas.
 
 ### Nível 2 - Contêineres
 
-![Nível 2 - Contêineres](images/nivel2-containers.png)
+![Nível 2 - Contêineres](docs/images/nivel2-containers.png)
 
 Dois contêineres compõem o sistema: a **Go API Application** (binário Go que expõe 21 endpoints REST usando chi v5) e o **SQLite Database** (arquivo `desf5.db` embarcado no mesmo processo via driver pure-Go `modernc.org/sqlite`, sem servidor externo).
 
 ### Nível 3 - Componentes (Clean Architecture - Pedido)
 
-![Nível 3 - Componentes](images/nivel3-componentes.png)
+![Nível 3 - Componentes](docs/images/nivel3-componentes.png)
 
 Dentro da Go API Application, o fluxo do Pedido passa por 7 componentes organizados em Clean Architecture: **Router (chi)** roteia para **PedidoController**, que usa **PedidoDTO** para converter JSON e delega para **PedidoUseCase**. O use case depende de **Repository Interfaces** (portas) e usa **Entities** para validação. **PedidoSQLite** implementa a interface e acessa o banco com transações. As dependências apontam sempre para dentro - o Domain Layer não importa nenhum outro pacote.
 
 ### Nível 4 - Código (Domain Layer)
 
-![Nível 4 - Código](images/nivel4-codigo.png)
+![Nível 4 - Código](docs/images/nivel4-codigo.png)
 
 O Domain Layer contém 4 structs de entidade (Cliente, Produto, Pedido, PedidoItem) com campos tipados e métodos `Validate()` e `CalcularTotal()`, erros sentinela (`ErrNotFound`, `ErrValidation`) com tipo `ValidationError`, 3 interfaces de repositório com 7 métodos cada, e 3 implementações SQLite com verificação em tempo de compilação (`var _ Repository = (*Impl)(nil)`). Pedido referencia Cliente (N:1) e contém PedidoItem (1:N), que referencia Produto (N:1).
 
@@ -83,10 +83,10 @@ DESF5/
 │       └── db/
 │           └── sqlite.go                    # Conexão SQLite + criação de tabelas
 ├── docs/
-│   ├── insomnia_collection.json             # Coleção Insomnia (21 endpoints)
-│   └── architecture.md                           # Este documento
+│   └── insomnia_collection.json             # Coleção Insomnia (21 endpoints)
 ├── go.mod
-└── go.sum
+├── go.sum
+└── README.md                                # Este documento
 ```
 
 ### Mapeamento MVC ↔ Clean Architecture
@@ -289,7 +289,7 @@ Resposta esperada:
 
 Nota: o preço unitário é capturado automaticamente do cadastro do produto (snapshot), e o total é calculado automaticamente (2 × 3500 = 7000).
 
-Uma coleção Insomnia com todos os 21 endpoints está disponível em `docs/insomnia_collection.json`, pronta para importação.
+Uma coleção Insomnia com todos os 21 endpoints está disponível em [`docs/insomnia_collection.json`](docs/insomnia_collection.json), pronta para importação.
 
 ---
 
