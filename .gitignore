@@ -35,5 +35,3 @@ Thumbs.db
 # Dependency directories
 vendor/
 
-# BAC4 standalone HTML (large file, download separately)
-docs/bac4/bac4-standalone.html
