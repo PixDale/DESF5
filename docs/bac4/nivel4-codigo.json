@@ -1,0 +1,204 @@
+{
+  "metadata": {
+    "name": "DESF5 — Nível 4 — Código (Domain Layer)",
+    "version": "2.0",
+    "author": "Felipe"
+  },
+  "systems": [],
+  "containers": [],
+  "components": [
+    {
+      "id": "comp-entity-cliente",
+      "type": "component",
+      "name": "Cliente (struct)",
+      "description": "struct { ID int64; Nome string; Email string; Telefone string } + Validate() error",
+      "technology": "internal/domain/entity/cliente.go",
+      "tags": ["entity"],
+      "position": { "x": 100, "y": 100 }
+    },
+    {
+      "id": "comp-entity-produto",
+      "type": "component",
+      "name": "Produto (struct)",
+      "description": "struct { ID int64; Nome string; Descricao string; Preco float64 } + Validate() error",
+      "technology": "internal/domain/entity/produto.go",
+      "tags": ["entity"],
+      "position": { "x": 400, "y": 100 }
+    },
+    {
+      "id": "comp-entity-pedido",
+      "type": "component",
+      "name": "Pedido (struct)",
+      "description": "struct { ID int64; ClienteID int64; Data time.Time; Status string; Total float64; Itens []PedidoItem } + Validate() + CalcularTotal()",
+      "technology": "internal/domain/entity/pedido.go",
+      "tags": ["entity"],
+      "position": { "x": 700, "y": 100 }
+    },
+    {
+      "id": "comp-entity-pedido-item",
+      "type": "component",
+      "name": "PedidoItem (struct)",
+      "description": "struct { ID int64; PedidoID int64; ProdutoID int64; Quantidade int; PrecoUnitario float64 }",
+      "technology": "internal/domain/entity/pedido.go",
+      "tags": ["entity"],
+      "position": { "x": 700, "y": 300 }
+    },
+    {
+      "id": "comp-domain-errors",
+      "type": "component",
+      "name": "Domain Errors",
+      "description": "var ErrNotFound, ErrValidation; type ValidationError { Field, Message } + Error() + Unwrap() + NewValidationError()",
+      "technology": "internal/domain/entity/errors.go",
+      "tags": ["domain"],
+      "position": { "x": 400, "y": 300 }
+    },
+    {
+      "id": "comp-iface-cliente-repo",
+      "type": "component",
+      "name": "ClienteRepository (interface)",
+      "description": "interface { Create, FindAll, FindByID, FindByNome, Update, Delete, Count }",
+      "technology": "internal/domain/repository/cliente_repository.go",
+      "tags": ["interface"],
+      "position": { "x": 100, "y": 500 }
+    },
+    {
+      "id": "comp-iface-produto-repo",
+      "type": "component",
+      "name": "ProdutoRepository (interface)",
+      "description": "interface { Create, FindAll, FindByID, FindByNome, Update, Delete, Count }",
+      "technology": "internal/domain/repository/produto_repository.go",
+      "tags": ["interface"],
+      "position": { "x": 400, "y": 500 }
+    },
+    {
+      "id": "comp-iface-pedido-repo",
+      "type": "component",
+      "name": "PedidoRepository (interface)",
+      "description": "interface { Create, FindAll, FindByID, FindByNome, Update, Delete, Count }",
+      "technology": "internal/domain/repository/pedido_repository.go",
+      "tags": ["interface"],
+      "position": { "x": 700, "y": 500 }
+    },
+    {
+      "id": "comp-cliente-repo-impl",
+      "type": "component",
+      "name": "ClienteSQLite (implements)",
+      "description": "var _ ClienteRepository = (*ClienteSQLite)(nil) — SQL puro com database/sql",
+      "technology": "internal/adapter/repository",
+      "tags": ["implementation"],
+      "position": { "x": 100, "y": 700 }
+    },
+    {
+      "id": "comp-produto-repo-impl",
+      "type": "component",
+      "name": "ProdutoSQLite (implements)",
+      "description": "var _ ProdutoRepository = (*ProdutoSQLite)(nil) — SQL puro com database/sql",
+      "technology": "internal/adapter/repository",
+      "tags": ["implementation"],
+      "position": { "x": 400, "y": 700 }
+    },
+    {
+      "id": "comp-pedido-repo-impl",
+      "type": "component",
+      "name": "PedidoSQLite (implements)",
+      "description": "var _ PedidoRepository = (*PedidoSQLite)(nil) — Transações + JOIN",
+      "technology": "internal/adapter/repository",
+      "tags": ["implementation"],
+      "position": { "x": 700, "y": 700 }
+    }
+  ],
+  "people": [],
+  "externalSystems": [],
+  "relationships": [
+    {
+      "id": "rel-100",
+      "from": "comp-entity-pedido",
+      "to": "comp-entity-cliente",
+      "description": "Referencia via ClienteID (N:1)",
+      "technology": "FK",
+      "arrowDirection": "right",
+      "lineStyle": "dashed",
+      "animated": false
+    },
+    {
+      "id": "rel-101",
+      "from": "comp-entity-pedido",
+      "to": "comp-entity-pedido-item",
+      "description": "Contém Itens []PedidoItem (1:N)",
+      "technology": "Composição",
+      "arrowDirection": "right",
+      "lineStyle": "solid",
+      "animated": false
+    },
+    {
+      "id": "rel-102",
+      "from": "comp-entity-pedido-item",
+      "to": "comp-entity-produto",
+      "description": "Referencia via ProdutoID (N:1)",
+      "technology": "FK",
+      "arrowDirection": "right",
+      "lineStyle": "dashed",
+      "animated": false
+    },
+    {
+      "id": "rel-110",
+      "from": "comp-entity-cliente",
+      "to": "comp-domain-errors",
+      "description": "Validate() retorna ValidationError",
+      "technology": "Go error",
+      "arrowDirection": "right",
+      "lineStyle": "dotted",
+      "animated": false
+    },
+    {
+      "id": "rel-111",
+      "from": "comp-entity-produto",
+      "to": "comp-domain-errors",
+      "description": "Validate() retorna ValidationError",
+      "technology": "Go error",
+      "arrowDirection": "right",
+      "lineStyle": "dotted",
+      "animated": false
+    },
+    {
+      "id": "rel-112",
+      "from": "comp-entity-pedido",
+      "to": "comp-domain-errors",
+      "description": "Validate() retorna ValidationError",
+      "technology": "Go error",
+      "arrowDirection": "right",
+      "lineStyle": "dotted",
+      "animated": false
+    },
+    {
+      "id": "rel-120",
+      "from": "comp-cliente-repo-impl",
+      "to": "comp-iface-cliente-repo",
+      "description": "var _ ClienteRepository = (*ClienteSQLite)(nil)",
+      "technology": "Compile-time check",
+      "arrowDirection": "right",
+      "lineStyle": "dashed",
+      "animated": false
+    },
+    {
+      "id": "rel-121",
+      "from": "comp-produto-repo-impl",
+      "to": "comp-iface-produto-repo",
+      "description": "var _ ProdutoRepository = (*ProdutoSQLite)(nil)",
+      "technology": "Compile-time check",
+      "arrowDirection": "right",
+      "lineStyle": "dashed",
+      "animated": false
+    },
+    {
+      "id": "rel-122",
+      "from": "comp-pedido-repo-impl",
+      "to": "comp-iface-pedido-repo",
+      "description": "var _ PedidoRepository = (*PedidoSQLite)(nil)",
+      "technology": "Compile-time check",
+      "arrowDirection": "right",
+      "lineStyle": "dashed",
+      "animated": false
+    }
+  ]
+}

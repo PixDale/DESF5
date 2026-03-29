@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "name": "DESF5 — Nível 1 — Contexto",
+    "version": "2.0",
+    "author": "Felipe"
+  },
+  "systems": [
+    {
+      "id": "system-desf5",
+      "type": "system",
+      "name": "DESF5 REST API",
+      "description": "API REST em Go que gerencia Cliente, Produto e Pedido com Clean Architecture. 21 endpoints na porta 8080.",
+      "technology": "Go 1.25, chi v5, SQLite",
+      "tags": ["core"],
+      "position": { "x": 400, "y": 300 }
+    }
+  ],
+  "containers": [],
+  "components": [],
+  "people": [
+    {
+      "id": "person-usuario",
+      "type": "person",
+      "name": "Usuário",
+      "description": "Utiliza a API via Insomnia, Postman ou aplicação front-end.",
+      "technology": "",
+      "tags": ["external"],
+      "position": { "x": 400, "y": 50 }
+    }
+  ],
+  "externalSystems": [],
+  "relationships": [
+    {
+      "id": "rel-001",
+      "from": "person-usuario",
+      "to": "system-desf5",
+      "description": "Envia requisições HTTP/JSON",
+      "technology": "REST na porta 8080",
+      "arrowDirection": "right",
+      "lineStyle": "solid",
+      "animated": false
+    }
+  ]
+}

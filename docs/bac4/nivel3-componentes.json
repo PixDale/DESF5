@@ -1,0 +1,177 @@
+{
+  "metadata": {
+    "name": "DESF5 — Nível 3 — Componentes (Pedido)",
+    "version": "2.0",
+    "author": "Felipe"
+  },
+  "systems": [],
+  "containers": [
+    {
+      "id": "container-api",
+      "type": "container",
+      "name": "Go API Application",
+      "description": "Aplicação Go com 21 endpoints REST. Clean Architecture.",
+      "technology": "Go 1.25 + chi v5",
+      "tags": ["backend"],
+      "position": { "x": 400, "y": -50 }
+    },
+    {
+      "id": "container-db",
+      "type": "container",
+      "name": "SQLite Database",
+      "description": "Banco embarcado desf5.db. FK + WAL mode.",
+      "technology": "modernc.org/sqlite",
+      "tags": ["database"],
+      "position": { "x": 400, "y": 700 }
+    }
+  ],
+  "components": [
+    {
+      "id": "comp-router",
+      "type": "component",
+      "name": "Router (chi)",
+      "description": "Recebe requisições HTTP, aplica middlewares Logger e Recoverer, roteia para controllers.",
+      "technology": "go-chi/chi/v5",
+      "tags": ["infrastructure"],
+      "position": { "x": 400, "y": 50 }
+    },
+    {
+      "id": "comp-pedido-ctrl",
+      "type": "component",
+      "name": "PedidoController",
+      "description": "7 handlers HTTP para /api/v1/pedidos: POST, GET /, GET /{id}, GET /search, GET /count, PATCH /{id}/status, DELETE /{id}.",
+      "technology": "internal/adapter/controller",
+      "tags": ["adapter"],
+      "position": { "x": 400, "y": 175 }
+    },
+    {
+      "id": "comp-dtos",
+      "type": "component",
+      "name": "PedidoDTO",
+      "description": "CreatePedidoRequest, PedidoResponse — structs com ToEntity()/FromEntity().",
+      "technology": "internal/adapter/dto",
+      "tags": ["adapter"],
+      "position": { "x": 700, "y": 175 }
+    },
+    {
+      "id": "comp-pedido-uc",
+      "type": "component",
+      "name": "PedidoUseCase",
+      "description": "Orquestração cross-domain: verifica Cliente e Produto existem, snapshot de preço, calcula total.",
+      "technology": "internal/usecase",
+      "tags": ["usecase"],
+      "position": { "x": 400, "y": 325 }
+    },
+    {
+      "id": "comp-entities",
+      "type": "component",
+      "name": "Entities (Domain)",
+      "description": "Pedido, PedidoItem, Cliente, Produto — structs com Validate() e CalcularTotal().",
+      "technology": "internal/domain/entity",
+      "tags": ["domain"],
+      "position": { "x": 700, "y": 325 }
+    },
+    {
+      "id": "comp-repo-interfaces",
+      "type": "component",
+      "name": "Repository Interfaces",
+      "description": "PedidoRepository, ClienteRepository, ProdutoRepository — interfaces com 7 métodos cada.",
+      "technology": "internal/domain/repository",
+      "tags": ["domain"],
+      "position": { "x": 400, "y": 475 }
+    },
+    {
+      "id": "comp-pedido-repo",
+      "type": "component",
+      "name": "PedidoSQLite",
+      "description": "Implementa PedidoRepository. Transações para Create/Delete. JOIN em FindByNome.",
+      "technology": "internal/adapter/repository",
+      "tags": ["adapter"],
+      "position": { "x": 400, "y": 600 }
+    }
+  ],
+  "people": [
+    {
+      "id": "person-usuario",
+      "type": "person",
+      "name": "Usuário",
+      "description": "Utiliza a API via Insomnia, Postman ou aplicação front-end.",
+      "technology": "",
+      "tags": ["external"],
+      "position": { "x": 400, "y": -175 }
+    }
+  ],
+  "externalSystems": [],
+  "relationships": [
+    {
+      "id": "rel-010",
+      "from": "comp-router",
+      "to": "comp-pedido-ctrl",
+      "description": "Roteia /api/v1/pedidos",
+      "technology": "chi.Router",
+      "arrowDirection": "right",
+      "lineStyle": "solid",
+      "animated": false
+    },
+    {
+      "id": "rel-020",
+      "from": "comp-pedido-ctrl",
+      "to": "comp-dtos",
+      "description": "Parse request / format response",
+      "technology": "JSON",
+      "arrowDirection": "right",
+      "lineStyle": "dashed",
+      "animated": false
+    },
+    {
+      "id": "rel-030",
+      "from": "comp-pedido-ctrl",
+      "to": "comp-pedido-uc",
+      "description": "Delega lógica de negócio",
+      "technology": "Go function call",
+      "arrowDirection": "right",
+      "lineStyle": "solid",
+      "animated": false
+    },
+    {
+      "id": "rel-040",
+      "from": "comp-pedido-uc",
+      "to": "comp-repo-interfaces",
+      "description": "Depende das 3 interfaces (Pedido, Cliente, Produto)",
+      "technology": "Dependency Inversion",
+      "arrowDirection": "right",
+      "lineStyle": "solid",
+      "animated": false
+    },
+    {
+      "id": "rel-041",
+      "from": "comp-pedido-uc",
+      "to": "comp-entities",
+      "description": "Usa Pedido + PedidoItem + Validate() + CalcularTotal()",
+      "technology": "Go import",
+      "arrowDirection": "right",
+      "lineStyle": "dashed",
+      "animated": false
+    },
+    {
+      "id": "rel-050",
+      "from": "comp-pedido-repo",
+      "to": "comp-repo-interfaces",
+      "description": "Implementa PedidoRepository",
+      "technology": "Go interface",
+      "arrowDirection": "right",
+      "lineStyle": "dashed",
+      "animated": false
+    },
+    {
+      "id": "rel-060",
+      "from": "comp-pedido-repo",
+      "to": "container-db",
+      "description": "SQL com transações em pedidos + pedido_itens",
+      "technology": "database/sql + BEGIN/COMMIT",
+      "arrowDirection": "right",
+      "lineStyle": "solid",
+      "animated": false
+    }
+  ]
+}

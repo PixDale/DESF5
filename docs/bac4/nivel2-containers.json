@@ -1,0 +1,73 @@
+{
+  "metadata": {
+    "name": "DESF5 — Nível 2 — Contêineres",
+    "version": "2.0",
+    "author": "Felipe"
+  },
+  "systems": [
+    {
+      "id": "system-desf5",
+      "type": "system",
+      "name": "DESF5 REST API",
+      "description": "API REST em Go que gerencia Cliente, Produto e Pedido com Clean Architecture. 21 endpoints na porta 8080.",
+      "technology": "Go 1.25, chi v5, SQLite",
+      "tags": ["core"],
+      "position": { "x": 400, "y": 50 }
+    }
+  ],
+  "containers": [
+    {
+      "id": "container-api",
+      "type": "container",
+      "name": "Go API Application",
+      "description": "Aplicação Go com 21 endpoints REST. Clean Architecture: Domain → UseCase → Adapter → Infrastructure.",
+      "technology": "Go 1.25 + chi v5",
+      "tags": ["backend"],
+      "position": { "x": 200, "y": 300 }
+    },
+    {
+      "id": "container-db",
+      "type": "container",
+      "name": "SQLite Database",
+      "description": "Banco embarcado desf5.db. 4 tabelas: clientes, produtos, pedidos, pedido_itens. FK + WAL mode.",
+      "technology": "modernc.org/sqlite",
+      "tags": ["database"],
+      "position": { "x": 600, "y": 300 }
+    }
+  ],
+  "components": [],
+  "people": [
+    {
+      "id": "person-usuario",
+      "type": "person",
+      "name": "Usuário",
+      "description": "Utiliza a API via Insomnia, Postman ou aplicação front-end.",
+      "technology": "",
+      "tags": ["external"],
+      "position": { "x": 400, "y": -100 }
+    }
+  ],
+  "externalSystems": [],
+  "relationships": [
+    {
+      "id": "rel-001",
+      "from": "person-usuario",
+      "to": "container-api",
+      "description": "Envia requisições HTTP/JSON",
+      "technology": "REST na porta 8080",
+      "arrowDirection": "right",
+      "lineStyle": "solid",
+      "animated": false
+    },
+    {
+      "id": "rel-002",
+      "from": "container-api",
+      "to": "container-db",
+      "description": "Lê e grava dados (SQL)",
+      "technology": "database/sql + modernc.org/sqlite",
+      "arrowDirection": "right",
+      "lineStyle": "solid",
+      "animated": false
+    }
+  ]
+}

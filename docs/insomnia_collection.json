@@ -1,0 +1,282 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-03-28T00:00:00.000Z",
+  "__export_source": "insomnia.desktop",
+  "resources": [
+    {
+      "_id": "wrk_desf5",
+      "_type": "workspace",
+      "name": "DESF5 API",
+      "description": "REST API - Desafio Final Bootcamp Arquiteto de Software",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_desf5",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8080/api/v1"
+      }
+    },
+    {
+      "_id": "fld_clientes",
+      "_type": "request_group",
+      "parentId": "wrk_desf5",
+      "name": "Clientes"
+    },
+    {
+      "_id": "fld_produtos",
+      "_type": "request_group",
+      "parentId": "wrk_desf5",
+      "name": "Produtos"
+    },
+    {
+      "_id": "fld_pedidos",
+      "_type": "request_group",
+      "parentId": "wrk_desf5",
+      "name": "Pedidos"
+    },
+    {
+      "_id": "req_cliente_create",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "Create Cliente",
+      "method": "POST",
+      "url": "{{ _.base_url }}/clientes",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"João Silva\",\n  \"email\": \"joao@email.com\",\n  \"telefone\": \"11999998888\"\n}"
+      },
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ]
+    },
+    {
+      "_id": "req_cliente_list",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "List All Clientes",
+      "method": "GET",
+      "url": "{{ _.base_url }}/clientes",
+      "body": {},
+      "headers": []
+    },
+    {
+      "_id": "req_cliente_byid",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "Find Cliente by ID",
+      "method": "GET",
+      "url": "{{ _.base_url }}/clientes/1",
+      "body": {},
+      "headers": []
+    },
+    {
+      "_id": "req_cliente_search",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "Search Cliente by Nome",
+      "method": "GET",
+      "url": "{{ _.base_url }}/clientes/search?nome=João",
+      "body": {},
+      "headers": []
+    },
+    {
+      "_id": "req_cliente_count",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "Count Clientes",
+      "method": "GET",
+      "url": "{{ _.base_url }}/clientes/count",
+      "body": {},
+      "headers": []
+    },
+    {
+      "_id": "req_cliente_update",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "Update Cliente",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/clientes/1",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"João Silva Updated\",\n  \"email\": \"joao.updated@email.com\",\n  \"telefone\": \"11900001111\"\n}"
+      },
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ]
+    },
+    {
+      "_id": "req_cliente_delete",
+      "_type": "request",
+      "parentId": "fld_clientes",
+      "name": "Delete Cliente",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/clientes/1",
+      "body": {},
+      "headers": []
+    },
+    {
+      "_id": "req_produto_create",
+      "_type": "request",
+      "parentId": "fld_produtos",
+      "name": "Create Produto",
+      "method": "POST",
+      "url": "{{ _.base_url }}/produtos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Notebook Dell\",\n  \"descricao\": \"Notebook Dell Inspiron 15 polegadas\",\n  \"preco\": 3500.00\n}"
+      },
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ]
+    },
+    {
+      "_id": "req_produto_list",
+      "_type": "request",
+      "parentId": "fld_produtos",
+      "name": "List All Produtos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos",
+      "body": {},
+      "headers": []
+    },
+    {
+      "_id": "req_produto_byid",
+      "_type": "request",
+      "parentId": "fld_produtos",
+      "name": "Find Produto by ID",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos/1",
+      "body": {},
+      "headers": []
+    },
+    {
+      "_id": "req_produto_search",
+      "_type": "request",
+      "parentId": "fld_produtos",
+      "name": "Search Produto by Nome",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos/search?nome=Notebook",
+      "body": {},
+      "headers": []
+    },
+    {
+      "_id": "req_produto_count",
+      "_type": "request",
+      "parentId": "fld_produtos",
+      "name": "Count Produtos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/produtos/count",
+      "body": {},
+      "headers": []
+    },
+    {
+      "_id": "req_produto_update",
+      "_type": "request",
+      "parentId": "fld_produtos",
+      "name": "Update Produto",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/produtos/1",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Notebook Dell Updated\",\n  \"descricao\": \"Notebook Dell Inspiron 16 polegadas\",\n  \"preco\": 4200.00\n}"
+      },
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ]
+    },
+    {
+      "_id": "req_produto_delete",
+      "_type": "request",
+      "parentId": "fld_produtos",
+      "name": "Delete Produto",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/produtos/1",
+      "body": {},
+      "headers": []
+    },
+    {
+      "_id": "req_pedido_create",
+      "_type": "request",
+      "parentId": "fld_pedidos",
+      "name": "Create Pedido",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pedidos",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"cliente_id\": 1,\n  \"itens\": [\n    {\n      \"produto_id\": 1,\n      \"quantidade\": 2\n    }\n  ]\n}"
+      },
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ]
+    },
+    {
+      "_id": "req_pedido_list",
+      "_type": "request",
+      "parentId": "fld_pedidos",
+      "name": "List All Pedidos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pedidos",
+      "body": {},
+      "headers": []
+    },
+    {
+      "_id": "req_pedido_byid",
+      "_type": "request",
+      "parentId": "fld_pedidos",
+      "name": "Find Pedido by ID",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pedidos/1",
+      "body": {},
+      "headers": []
+    },
+    {
+      "_id": "req_pedido_search",
+      "_type": "request",
+      "parentId": "fld_pedidos",
+      "name": "Search Pedidos by Cliente Nome",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pedidos/search?nome=João",
+      "body": {},
+      "headers": []
+    },
+    {
+      "_id": "req_pedido_count",
+      "_type": "request",
+      "parentId": "fld_pedidos",
+      "name": "Count Pedidos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pedidos/count",
+      "body": {},
+      "headers": []
+    },
+    {
+      "_id": "req_pedido_update_status",
+      "_type": "request",
+      "parentId": "fld_pedidos",
+      "name": "Update Pedido Status",
+      "method": "PATCH",
+      "url": "{{ _.base_url }}/pedidos/1/status",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"status\": \"concluido\"\n}"
+      },
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ]
+    },
+    {
+      "_id": "req_pedido_delete",
+      "_type": "request",
+      "parentId": "fld_pedidos",
+      "name": "Delete Pedido",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/pedidos/1",
+      "body": {},
+      "headers": []
+    }
+  ]
+}
